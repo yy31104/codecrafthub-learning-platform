@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+courses.json
+.pytest_cache/
+.qodo/
