@@ -135,9 +135,19 @@
       color: var(--white);
     }
 
+    .btn-primary {
+      background: #8B5CF6;
+      color: #FFFFFF;
+    }
+
     .secondary-button {
       background: var(--amber-500);
       color: var(--gray-900);
+    }
+
+    .btn-success {
+      background: #F59E0B;
+      color: #111827;
     }
 
     .danger-button {
@@ -374,7 +384,7 @@
           </select>
         </label>
 
-        <button class="primary-button" type="submit">Add Course</button>
+        <button class="primary-button btn-primary" type="submit">Add Course</button>
       </form>
     </section>
 
@@ -419,7 +429,7 @@
 
         <div class="modal-actions">
           <button class="ghost-button" id="cancelEditButton" type="button">Cancel</button>
-          <button class="primary-button" type="submit">Save Changes</button>
+          <button class="secondary-button btn-success" type="submit">Save Changes</button>
         </div>
       </form>
     </div>
@@ -554,8 +564,8 @@
             <span><strong>Created:</strong> ${escapeHtml(formatDateTime(course.created_at))}</span>
           </div>
           <div class="actions">
-            <button class="secondary-button" type="button" data-action="edit" data-id="${course.id}">Edit</button>
-            <button class="danger-button" type="button" data-action="delete" data-id="${course.id}">Delete</button>
+            <button class="secondary-button btn-success" type="button" data-action="edit" data-id="${course.id}">Edit</button>
+            <button class="danger-button btn-danger" type="button" onclick="handleDelete(${course.id})">Remove</button>
           </div>
         `;
         courseList.appendChild(card);
@@ -670,6 +680,10 @@
       }
     }
 
+    function handleDelete(courseId) {
+      deleteCourse(Number(courseId));
+    }
+
     courseList.addEventListener('click', function (event) {
       const button = event.target.closest('button');
       if (!button) {
@@ -679,9 +693,6 @@
       const courseId = Number(button.dataset.id);
       if (button.dataset.action === 'edit') {
         openEditModal(courseId);
-      }
-      if (button.dataset.action === 'delete') {
-        deleteCourse(courseId);
       }
     });
 
